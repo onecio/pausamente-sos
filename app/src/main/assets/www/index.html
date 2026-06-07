@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d242d" />
+    <meta
+      name="description"
+      content="PausaMente SOS: ferramenta de apoio imediato a autorregulacao emocional, pausa consciente e redirecionamento sensorial."
+    />
+    <title>PausaMente SOS</title>
+    <link rel="icon" href="assets/icon.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Ir para o conteudo principal</a>
+
+    <div class="ambient-backdrop" aria-hidden="true">
+      <span class="particle p1"></span>
+      <span class="particle p2"></span>
+      <span class="particle p3"></span>
+    </div>
+
+    <div class="phone-shell">
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" focusable="false">
+              <circle cx="24" cy="24" r="19"></circle>
+              <path d="M15 26c4.3-7 13.7-7 18 0"></path>
+              <path d="M18 31c3-3.6 9-3.6 12 0"></path>
+            </svg>
+          </div>
+          <div>
+            <strong>PausaMente SOS</strong>
+            <span>Autorregulacao imediata</span>
+          </div>
+        </div>
+        <button class="icon-button" type="button" data-open-settings aria-label="Abrir configuracoes">
+          <span aria-hidden="true">⚙</span>
+        </button>
+      </header>
+
+      <main id="main" class="app-main" tabindex="-1">
+        <section id="home" class="view active" aria-labelledby="homeTitle">
+          <div class="hero-card">
+            <span class="eyebrow">Ferramenta emergencial</span>
+            <h1 id="homeTitle">O que voce precisa agora?</h1>
+            <p>Escolha uma acao curta. Uma pausa pequena pode mudar a proxima decisao.</p>
+          </div>
+
+          <div class="emergency-grid" aria-label="Acoes imediatas">
+            <button class="action-tile sos-tile" type="button" data-action="sos" aria-label="SOS, estou em crise">
+              <span>SOS</span>
+              <strong>Estou em crise</strong>
+              <small>Fluxo guiado imediato</small>
+            </button>
+            <button class="action-tile" type="button" data-action="breath">
+              <span>01</span>
+              <strong>Respirar Agora</strong>
+              <small>Ritmo 4-2-6</small>
+            </button>
+            <button class="action-tile" type="button" data-action="impulse">
+              <span>02</span>
+              <strong>Frear Impulso</strong>
+              <small>Protocolo PARE</small>
+            </button>
+            <button class="action-tile" type="button" data-action="challenge">
+              <span>30</span>
+              <strong>30 Segundos</strong>
+              <small>Pausa sensorial</small>
+            </button>
+            <button class="action-tile" type="button" data-action="anger">
+              <span>03</span>
+              <strong>Sair da Raiva</strong>
+              <small>Tensao para direcao</small>
+            </button>
+            <button class="action-tile" type="button" data-action="anxiety">
+              <span>04</span>
+              <strong>Acalmar Ansiedade</strong>
+              <small>Aterramento 5-4-3-2-1</small>
+            </button>
+            <button class="action-tile" type="button" data-action="body">
+              <span>05</span>
+              <strong>Voltar ao Corpo</strong>
+              <small>Toque, olhos e apoio</small>
+            </button>
+            <button class="action-tile" type="button" data-action="mind">
+              <span>06</span>
+              <strong>Silenciar a Mente</strong>
+              <small>Menos estimulo</small>
+            </button>
+            <button class="action-tile" type="button" data-action="phrase">
+              <span>07</span>
+              <strong>Preciso de uma Frase</strong>
+              <small>Forca objetiva</small>
+            </button>
+            <button class="action-tile" type="button" data-action="sounds">
+              <span>08</span>
+              <strong>Som Calmante</strong>
+              <small>Audio local ou sintetico</small>
+            </button>
+          </div>
+
+          <p class="notice">
+            Este aplicativo e uma ferramenta de apoio a autorregulacao emocional. Nao substitui
+            acompanhamento profissional. Em situacao de risco imediato, procure ajuda presencial ou
+            servico de emergencia.
+          </p>
+        </section>
+
+        <section id="breath" class="view" aria-labelledby="breathTitle">
+          <div class="section-card">
+            <span class="eyebrow">Respirar</span>
+            <h1 id="breathTitle">Escolha uma respiracao.</h1>
+            <div id="breathOptions" class="option-list"></div>
+          </div>
+        </section>
+
+        <section id="challenge" class="view" aria-labelledby="challengeTitle">
+          <div class="section-card">
+            <span class="eyebrow">30 segundos</span>
+            <h1 id="challengeTitle">Crie espaco antes de agir.</h1>
+            <button class="primary-button full" type="button" data-action="challenge">Iniciar 30 segundos</button>
+          </div>
+        </section>
+
+        <section id="sounds" class="view" aria-labelledby="soundsTitle">
+          <div class="section-card">
+            <span class="eyebrow">Sons</span>
+            <h1 id="soundsTitle">Som calmante.</h1>
+            <p>O audio inicia somente apos toque do usuario.</p>
+            <div id="soundPanel" class="option-list"></div>
+            <label class="range-line">
+              Volume
+              <input type="range" min="0" max="1" step="0.01" id="volumeControl" />
+            </label>
+            <div class="button-row">
+              <button class="secondary-button" type="button" id="pauseSound">Pausar</button>
+              <button class="secondary-button" type="button" id="muteSound">Silenciar</button>
+            </div>
+            <p class="status-text" id="soundStatus">Nenhum som ativo.</p>
+          </div>
+        </section>
+
+        <section id="settings" class="view" aria-labelledby="settingsTitle">
+          <div class="section-card">
+            <span class="eyebrow">Sensorial</span>
+            <h1 id="settingsTitle">Ajustes discretos.</h1>
+            <form id="settingsForm" class="settings-form">
+              <label class="toggle-line">
+                <input type="checkbox" name="soundEnabled" />
+                <span>Som ativado</span>
+              </label>
+              <label class="toggle-line">
+                <input type="checkbox" name="vibrationEnabled" />
+                <span>Vibracao suave</span>
+              </label>
+              <label class="toggle-line">
+                <input type="checkbox" name="reducedMotion" />
+                <span>Reduzir animacoes</span>
+              </label>
+              <label class="toggle-line">
+                <input type="checkbox" name="largeText" />
+                <span>Aumentar fonte</span>
+              </label>
+              <label class="toggle-line">
+                <input type="checkbox" name="darkMode" />
+                <span>Modo escuro</span>
+              </label>
+              <label class="toggle-line">
+                <input type="checkbox" name="lowStimulus" />
+                <span>Baixo estimulo</span>
+              </label>
+              <label class="field-line">
+                Tema visual
+                <select name="theme">
+                  <option value="ocean">Oceano</option>
+                  <option value="night">Noite calma</option>
+                  <option value="forest">Floresta</option>
+                  <option value="dawn">Amanhecer</option>
+                  <option value="minimal">Minimalista</option>
+                </select>
+              </label>
+            </form>
+            <div class="stats-row" id="statsRow"></div>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Navegacao principal">
+        <button class="nav-button active" type="button" data-view="home" aria-label="Inicio">
+          <span aria-hidden="true">⌂</span>
+          <small>Inicio</small>
+        </button>
+        <button class="nav-button" type="button" data-view="breath" aria-label="Respirar">
+          <span aria-hidden="true">○</span>
+          <small>Respirar</small>
+        </button>
+        <button class="nav-button sos-nav" type="button" data-action="sos" aria-label="SOS central">
+          <span aria-hidden="true">+</span>
+          <small>SOS</small>
+        </button>
+        <button class="nav-button" type="button" data-view="challenge" aria-label="30 segundos">
+          <span aria-hidden="true">30</span>
+          <small>30s</small>
+        </button>
+        <button class="nav-button" type="button" data-view="sounds" aria-label="Sons">
+          <span aria-hidden="true">∿</span>
+          <small>Sons</small>
+        </button>
+      </nav>
+    </div>
+
+    <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+    <section class="action-sheet" id="actionSheet" aria-live="polite" aria-modal="true" role="dialog" hidden>
+      <button class="sheet-close" type="button" id="closeSheet" aria-label="Fechar painel">×</button>
+      <div id="sheetContent"></div>
+    </section>
+
+    <section class="sos-overlay" id="sosOverlay" aria-live="polite" aria-modal="true" role="dialog" hidden>
+      <div class="sos-visual" aria-hidden="true">
+        <span class="slow-wave w1"></span>
+        <span class="slow-wave w2"></span>
+        <span class="light-point lp1"></span>
+        <span class="light-point lp2"></span>
+        <span class="light-point lp3"></span>
+      </div>
+      <div class="sos-panel">
+        <button class="sos-close" type="button" id="closeSos" aria-label="Fechar SOS">×</button>
+        <div class="step-progress" id="sosProgress"></div>
+        <div id="sosContent"></div>
+      </div>
+    </section>
+
+    <script src="app.js"></script>
+  </body>
+</html>
